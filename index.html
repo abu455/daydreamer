@@ -50,3 +50,4 @@ function seek(e){const r=progress.getBoundingClientRect(),p=Math.max(0,Math.min(
 progress.addEventListener('click',seek);progress.addEventListener('keydown',e=>{if(e.key==='ArrowRight')audio.currentTime=Math.min(audio.duration||0,audio.currentTime+5);if(e.key==='ArrowLeft')audio.currentTime=Math.max(0,audio.currentTime-5)});
 document.getElementById('restart').addEventListener('click',()=>{audio.currentTime=0;audio.play().catch(()=>{});state()});volume.addEventListener('input',()=>audio.volume=Number(volume.value));audio.volume=.8;
 </script></body></html>
+<!-- GitHub Pages activation trigger -->
