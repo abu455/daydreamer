@@ -1,1 +1,52 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAYDREAMER</title></head><body><main><h1>DAYDREAMER</h1><p>Site setup in progress.</p></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>DAYDREAMER — drift beyond the ordinary</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f2ee;--muted:#8b8988;--line:rgba(255,255,255,.15)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050505;color:var(--ink);font-family:Inter,"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+body{min-height:100vh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(ellipse at 50% 45%,#1a1a1a 0,#090909 43%,#030303 78%)}
+.shell{width:min(1100px,calc(100% - 36px));padding:34px 0 26px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;font-size:10px;letter-spacing:.25em;color:#aaa}.mark{color:#fff;font-size:13px;letter-spacing:.3em}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:clamp(28px,6vw,78px);align-items:center}
+.art{position:relative;max-width:560px;margin:auto}.art:after{content:"";position:absolute;inset:8% 3%;border:1px solid #ffffff1f;transform:translate(13px,13px);pointer-events:none}
+.cover{display:block;width:100%;aspect-ratio:1;object-fit:cover;position:relative;z-index:1;box-shadow:0 25px 90px #000b}
+.info{padding:10px 0}.eyebrow{font-size:10px;letter-spacing:.32em;color:#999;margin:0 0 18px}
+h1{font-size:clamp(42px,7vw,76px);line-height:.92;letter-spacing:-.055em;font-weight:500;margin:0 0 18px}
+.sub{font-size:12px;letter-spacing:.12em;color:#aaa;margin:0 0 42px}.rule{height:1px;background:var(--line);margin:0 0 24px}
+.track{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.track strong{font-size:12px;letter-spacing:.16em;font-weight:500}.track span{font-size:10px;color:#8d8b89;letter-spacing:.12em}
+.progress{width:100%;height:22px;display:flex;align-items:center;cursor:pointer;touch-action:pan-y;position:relative}.progress:before{content:"";height:2px;width:100%;background:#ffffff33;position:absolute}
+.fill{height:2px;width:0;background:#f4f2ee;position:absolute;left:0;top:10px;pointer-events:none}.dot{position:absolute;left:0;top:6px;width:10px;height:10px;border-radius:50%;background:#fff;transform:translateX(-50%);pointer-events:none}
+.times{display:flex;justify-content:space-between;color:#777;font-size:10px;letter-spacing:.08em;margin-top:3px}
+.controls{display:flex;align-items:center;justify-content:space-between;margin-top:31px}
+.play{width:62px;height:62px;border:1px solid #ffffff80;border-radius:50%;background:#f4f2ee;color:#050505;display:grid;place-items:center;cursor:pointer;transition:transform .2s}.play:hover{transform:scale(1.06)}.play svg{width:19px;height:19px;fill:currentColor}
+.secondary{border:0;background:none;color:#aaa;cursor:pointer;font-size:10px;letter-spacing:.16em;padding:12px 0}.secondary:hover{color:white}
+.volume{display:flex;align-items:center;gap:10px;color:#888;font-size:10px}.volume input{width:78px;accent-color:#eee}
+.note{margin-top:35px;color:#777;font-size:10px;letter-spacing:.1em;line-height:1.8}
+.footer{display:flex;justify-content:space-between;margin-top:55px;padding-top:17px;border-top:1px solid #ffffff1a;color:#626262;font-size:9px;letter-spacing:.2em}
+@media(max-width:760px){.shell{padding-top:24px}.top{margin-bottom:22px}.layout{grid-template-columns:1fr;gap:35px}.art{width:min(100%,430px)}.info{width:min(100%,520px);margin:auto}h1{font-size:56px}.sub{margin-bottom:28px}.footer{margin-top:36px}}
+</style></head>
+<body><main class="shell">
+<header class="top"><span class="mark">D / D</span><span>AN AUDIO EXPERIENCE</span><span>VOL. 001</span></header>
+<section class="layout"><div class="art"><img class="cover" src="assets/cover.webp" alt="DAYDREAMER cover artwork"></div>
+<div class="info"><p class="eyebrow">A PLACE BETWEEN REALITY &amp; DREAMS</p><h1>DAY<br>DREAMER</h1><p class="sub">Drift beyond the ordinary.</p><div class="rule"></div>
+<div class="track"><strong>DAYDREAMER</strong><span>ORIGINAL AUDIO</span></div>
+<div class="progress" id="progress" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="fill" id="fill"></div><div class="dot" id="dot"></div></div>
+<div class="times"><span id="current">00:00</span><span id="duration">--:--</span></div>
+<div class="controls"><button class="secondary" id="restart" type="button">↺ &nbsp; RESTART</button><button class="play" id="play" type="button" aria-label="播放"><svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="volume"><span>VOL</span><input id="volume" type="range" min="0" max="1" step=".01" value=".8" aria-label="音量"></div></div>
+<p class="note">Put on your headphones.<br>Let the world fade away.</p></div></section>
+<footer class="footer"><span>DAYDREAMER</span><span>LISTEN · BREATHE · WANDER</span><span>2026</span></footer>
+<audio id="audio" preload="metadata" src="assets/daydreamer.mp3"></audio></main>
+<script>
+const audio=document.getElementById('audio'),play=document.getElementById('play'),icon=document.getElementById('playIcon'),progress=document.getElementById('progress'),fill=document.getElementById('fill'),dot=document.getElementById('dot'),current=document.getElementById('current'),duration=document.getElementById('duration'),volume=document.getElementById('volume');
+const fmt=n=>{if(!Number.isFinite(n))return'--:--';n=Math.floor(n);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+function draw(){let p=audio.duration?audio.currentTime/audio.duration:0;fill.style.width=(p*100)+'%';dot.style.left=(p*100)+'%';current.textContent=fmt(audio.currentTime);progress.setAttribute('aria-valuenow',String(Math.round(p*100)))}
+function state(){icon.innerHTML=audio.paused?'<path d="M8 5v14l11-7z"/>':'<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';play.setAttribute('aria-label',audio.paused?'播放':'暂停')}
+play.addEventListener('click',async()=>{if(audio.paused){try{await audio.play()}catch(e){alert('音乐暂时无法播放，请检查网络后重试。')}}else audio.pause();state()});
+audio.addEventListener('loadedmetadata',()=>duration.textContent=fmt(audio.duration));audio.addEventListener('timeupdate',draw);audio.addEventListener('play',state);audio.addEventListener('pause',state);audio.addEventListener('ended',state);
+function seek(e){const r=progress.getBoundingClientRect(),p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));if(audio.duration)audio.currentTime=p*audio.duration}
+progress.addEventListener('click',seek);progress.addEventListener('keydown',e=>{if(e.key==='ArrowRight')audio.currentTime=Math.min(audio.duration||0,audio.currentTime+5);if(e.key==='ArrowLeft')audio.currentTime=Math.max(0,audio.currentTime-5)});
+document.getElementById('restart').addEventListener('click',()=>{audio.currentTime=0;audio.play().catch(()=>{});state()});volume.addEventListener('input',()=>audio.volume=Number(volume.value));audio.volume=.8;
+</script></body></html>
